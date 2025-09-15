@@ -1,0 +1,76 @@
+scalar Time
+scalar Upload
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+type User {
+  id: ID!
+  email: String!
+  role: UserRole!
+  storageQuota: Int!
+  storageUsed: Int!
+  createdAt: Time!
+}
+
+type File {
+  id: ID!
+  filename: String!
+  originalFilename: String!
+  contentHash: String!
+  mimeType: String!
+  fileSize: Int!
+  uploaderId: ID!
+  uploader: User!
+  isPublic: Boolean!
+  downloadCount: Int!
+  createdAt: Time!
+}
+
+input FileFilter {
+  mimeType: String
+  minSize: Int
+  maxSize: Int
+  dateFrom: Time
+  dateTo: Time
+  uploader: String
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+}
+
+type AuthPayload {
+  accessToken: String!
+  refreshToken: String!
+  user: User!
+}
+
+type StorageStats {
+  totalStorage: Int!
+  originalStorage: Int!
+  savedStorage: Int!
+  savedPercentage: Float!
+}
+
+type Query {
+  files(filter: FileFilter): [File!]!
+  file(id: ID!): File
+  storageStats: StorageStats!
+}
+
+type Mutation {
+  login(input: LoginInput!): AuthPayload!
+  register(input: RegisterInput!): AuthPayload!
+  uploadFiles(files: [Upload!]!): [File!]!
+  deleteFile(id: ID!): Boolean!
+  toggleFileVisibility(id: ID!): File!
+}

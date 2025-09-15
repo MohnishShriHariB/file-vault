@@ -1,0 +1,50 @@
+run:
+  timeout: 3m
+  tests: false
+
+linters:
+  enable:
+    - errcheck
+    - gosimple
+    - govet
+    - ineffassign
+    - staticcheck
+    - typecheck
+    - unused
+    - gci
+    - gofmt
+    - goimports
+    - gosec
+    - misspell
+    - revive
+    - unconvert
+    - unparam
+    - whitespace
+
+linters-settings:
+  gci:
+    sections:
+      - standard
+      - default
+      - prefix(github.com/mohnishShriHariB/file-vault)
+  
+  gosec:
+    excludes:
+      - G204 # Subprocess launched with variable
+      - G114 # Use of net/http serve function that has no support for setting timeouts
+  
+  revive:
+    rules:
+      - name: exported
+        disabled: true
+
+issues:
+  exclude-rules:
+    - path: "_test\\.go"
+      linters:
+        - gosec
+        - errcheck
+      text: ".*"
+    - path: "graph/generated.go"
+      linters-disable-all: true
+      text: ".*"
